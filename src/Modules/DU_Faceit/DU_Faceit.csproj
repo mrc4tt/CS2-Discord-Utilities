@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <OutputPath>..\..\..\Compiled Files (Paid)\plugins\DU_Faceit</OutputPath>
+    <OutputPath>..\..\..\Compiled Files\plugins\DU_Faceit</OutputPath>
   </PropertyGroup>
 
   <ItemGroup>
