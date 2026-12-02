@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Discord Utilities — Assets &amp; Map Images</title>
+<meta name="description" content="Public assets API for the CS2 Discord Utilities CounterStrikeSharp plugin: map thumbnails, item lists and version manifest.">
+<style>
+  :root{
+    --bg:#0c0e13; --bg2:#12151c; --card:#161a23; --card2:#1b202b;
+    --border:#242a37; --text:#e7ebf3; --muted:#99a2b4; --faint:#6a7285;
+    --accent:#5865f2; --accent2:#49d0b0; --accent-weak:#5865f22a;
+    --radius:14px; --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+    background:rgba(12,14,19,.78);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;gap:18px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+  .nav .spacer{flex:1}
+  .nav a.link{color:var(--muted);font-size:.93rem;padding:6px 2px}
+  .nav a.link:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;
+    font-weight:600;font-size:.9rem;border:1px solid var(--border);background:var(--card);transition:.15s}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#4a56e0}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(900px 400px at 50% -120px,var(--accent-weak),transparent 70%)}
+  .hero .wrap{position:relative;padding:72px 20px 60px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);
+    border:1px solid var(--border);background:var(--card);padding:5px 12px;border-radius:999px;margin-bottom:22px}
+  .pill b{color:var(--accent2)}
+  h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:.2em 0;font-weight:800;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:1.12rem;max-width:620px;margin:0 auto 28px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* stats */
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 26px;min-width:140px}
+  .stat .n{font-size:1.7rem;font-weight:800;color:var(--text)}
+  .stat .l{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+  section{padding:58px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+  h2{font-size:1.6rem;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sec-head p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+
+  /* search */
+  .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:8px 12px;min-width:240px}
+  .search input{background:none;border:none;color:var(--text);outline:none;font-size:.92rem;width:100%}
+  .search svg{flex:none;opacity:.6}
+
+  /* gallery */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .map{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+    cursor:pointer;transition:.15s;position:relative}
+  .map:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .map .thumb{aspect-ratio:16/10;background:var(--bg2) center/cover no-repeat;display:block}
+  .map .cap{padding:10px 12px;font-size:.86rem;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .map .cap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .map .copy{font-size:.72rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:2px 7px;flex:none}
+  .map:hover .copy{color:var(--accent2);border-color:var(--accent2)}
+  .empty{color:var(--muted);text-align:center;padding:40px;grid-column:1/-1}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+  .step .k{width:30px;height:30px;border-radius:8px;background:var(--accent-weak);color:var(--accent2);
+    display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+  .step h3{margin:.1em 0 .4em;font-size:1.05rem}
+  .step p{margin:0;color:var(--muted);font-size:.92rem}
+  code{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.86em}
+
+  footer{border-top:1px solid var(--border);padding:34px 0;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot a{color:var(--accent2)}
+
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;font-size:.9rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:.2s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span> CS2&nbsp;Discord&nbsp;Utilities</div>
+    <div class="spacer"></div>
+    <a class="link" href="#maps">Map Images</a>
+    <a class="link" href="#add">Add your own</a>
+    <a class="link" href="#api">API</a>
+    <a class="btn" href="https://github.com/mrc4tt/CS2-Discord-Utilities" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="pill">Assets API &bull; <b>cs2du.miksen.me</b></span>
+    <h1>CS2 <span class="grad">Discord Utilities</span><br>assets &amp; map images</h1>
+    <p class="sub">Public map thumbnails, item lists and the version manifest for the Discord Utilities
+      CounterStrikeSharp plugin suite — served fast behind Cloudflare.</p>
+    <div class="cta">
+      <a class="btn primary" href="#maps">Browse map images</a>
+      <a class="btn" href="https://discord.com/invite/Tzmq98gwqF" target="_blank" rel="noopener">Discord</a>
+      <a class="btn" href="https://github.com/mrc4tt/CS2-Discord-Utilities" target="_blank" rel="noopener">Source</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="statMaps">—</div><div class="l">Map images</div></div>
+      <div class="stat"><div class="n">16/10</div><div class="l">Thumb ratio</div></div>
+      <div class="stat"><div class="n">CDN</div><div class="l">Cloudflare</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="maps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Map images</h2>
+        <p>Used by <code>{Server.MapImageUrl}</code>. Click any map to copy its image URL.</p>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="q" type="search" placeholder="Search maps…" autocomplete="off">
+        </label>
+      </div>
+    </div>
+    <div class="grid" id="grid"><div class="empty">Loading maps…</div></div>
+  </div>
+</section>
+
+<section id="add" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Add your own map image</h2>
+      <p>Missing a map? Contribute it — it goes live automatically within minutes.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="k">1</div><h3>Prepare</h3><p>Export a <code>.png</code> named exactly like the map (e.g. <code>de_dust2.png</code>). Keep a wide thumbnail look.</p></div>
+      <div class="step"><div class="k">2</div><h3>Open a PR</h3><p>Add it under <code>MapImages/</code> on the <code>assets</code> branch of the <a href="https://github.com/mrc4tt/CS2-Discord-Utilities/tree/assets" style="color:var(--accent2)">GitHub repo</a>.</p></div>
+      <div class="step"><div class="k">3</div><h3>Merge</h3><p>On merge the server regenerates <code>map_list.json</code> from the folder — no manual edits needed.</p></div>
+      <div class="step"><div class="k">4</div><h3>Live</h3><p>The origin redeploys on a short timer and Cloudflare serves your image at <code>/MapImages/&lt;map&gt;.png</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="api">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Endpoints</h2>
+      <p>Everything the plugin fetches from this host.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="k">🗺️</div><h3>Map list</h3><p><code>/MapImages/map_list.json</code><br>Maps that have a thumbnail.</p></div>
+      <div class="step"><div class="k">🖼️</div><h3>Map image</h3><p><code>/MapImages/&lt;map&gt;.png</code><br><code>{Server.MapImageUrl}</code></p></div>
+      <div class="step"><div class="k">🔗</div><h3>Join page</h3><p><code>/API/join.html</code><br><code>{Server.JoinUrl}</code></p></div>
+      <div class="step"><div class="k">🎒</div><h3>Skin lists</h3><p><code>/API/Skins/*.json</code><br>Weapon, knife, glove &amp; agent data.</p></div>
+      <div class="step"><div class="k">📦</div><h3>Versions</h3><p><code>/module_versions.json</code><br>Module update manifest.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>Maintained by <a href="https://github.com/mrc4tt">mrc4tt</a> · originally created by Nocky (SourceFactory.eu).</div>
+    <div>Skin renders by <a href="https://github.com/ByMykel/counter-strike-image-tracker" target="_blank" rel="noopener">ByMykel</a> · served via Cloudflare.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function(){
+  var grid=document.getElementById('grid'), q=document.getElementById('q'),
+      statMaps=document.getElementById('statMaps'), toast=document.getElementById('toast');
+  var all=[];
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function origin(){return location.origin.indexOf('http')===0?location.origin:'https://cs2du.miksen.me'}
+  function render(list){
+    if(!list.length){grid.innerHTML='<div class="empty">No maps match.</div>';return}
+    grid.innerHTML=list.map(function(m){
+      var url='/MapImages/'+encodeURIComponent(m)+'.png';
+      return '<div class="map" data-url="'+url+'" title="Copy URL">'+
+        '<span class="thumb" style="background-image:url('+url+')"></span>'+
+        '<div class="cap"><span>'+esc(m)+'</span><span class="copy">copy</span></div></div>';
+    }).join('');
+  }
+  function filter(){var t=q.value.trim().toLowerCase();
+    render(t?all.filter(function(m){return m.toLowerCase().indexOf(t)>-1}):all)}
+  q.addEventListener('input',filter);
+  grid.addEventListener('click',function(e){
+    var c=e.target.closest('.map');if(!c)return;
+    var full=origin()+c.dataset.url;
+    navigator.clipboard&&navigator.clipboard.writeText(full);
+    toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1200);
+  });
+  fetch('/MapImages/map_list.json').then(function(r){return r.json()}).then(function(d){
+    all=(d||[]).slice().sort();statMaps.textContent=all.length;render(all);
+  }).catch(function(){grid.innerHTML='<div class="empty">Could not load map list.</div>'});
+})();
+</script>
+</body>
+</html>
