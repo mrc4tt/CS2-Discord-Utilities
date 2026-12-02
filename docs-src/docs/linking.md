@@ -12,6 +12,11 @@ The config lives under `Link System` in the core config.
 
 Unlinking works with the in game unlink commands (by default `!unlink` or `!logout`).
 
+<figure markdown="span">
+  ![Link result embeds in Discord](images/linked.png){ .screenshot }
+  <figcaption>The failed, success and already linked replies.</figcaption>
+</figure>
+
 ## Link System settings
 
 | Key | Default | What it does |

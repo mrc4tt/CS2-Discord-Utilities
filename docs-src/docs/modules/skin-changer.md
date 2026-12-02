@@ -9,6 +9,9 @@ Two builds ship, pick the one that matches your setup:
 
 Both share the same configuration and commands.
 
+!!! tip "Video"
+    See it in action: [Skin Changer demo on YouTube](https://www.youtube.com/watch?v=z4IX8gj4asA).
+
 ## Commands
 
 Each category is its own slash command, and each can be turned on or off and gated by a role:

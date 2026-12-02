@@ -2,6 +2,11 @@
 
 Keeps one Discord message updated with the server's live status: map, player count and a connect link, refreshed on a timer.
 
+<figure markdown="span">
+  ![Live server status message with buttons](../images/server-status.png){ .screenshot }
+  <figcaption>The status message: map image, player count and buttons.</figcaption>
+</figure>
+
 ## Key settings
 
 | Key | What it does |

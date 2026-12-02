@@ -2,6 +2,16 @@
 
 Relays in game chat to Discord and, optionally, Discord messages back to the server. Player text going to Discord is filtered and mention safe.
 
+<figure markdown="span">
+  ![In game chat relayed to Discord](../images/chatlog.png){ .screenshot }
+  <figcaption>All and team chat relayed to a Discord channel.</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Discord message relayed into the game](../images/relay.png){ .screenshot }
+  <figcaption>A Discord message appearing in game chat.</figcaption>
+</figure>
+
 The config has three sections.
 
 ## Chatlog

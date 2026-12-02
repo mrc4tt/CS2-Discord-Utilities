@@ -6,6 +6,11 @@ Players report rule breakers from in game. The report is posted to a Discord cha
 
 A player runs a report command in game, picks a reason (from your list or a custom one), and the report is sent to Discord. Reports can expire, have a per player cooldown, and be blocked for players carrying an unreportable flag.
 
+<figure markdown="span">
+  ![Report in Discord with action buttons](../images/report.png){ .screenshot }
+  <figcaption>A report with the Mark as solved and Search Player Stats buttons.</figcaption>
+</figure>
+
 ## Key settings
 
 | Key | What it does |

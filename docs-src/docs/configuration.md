@@ -54,6 +54,11 @@ Any reachable MySQL or MariaDB database. Tables are created on first run. The sc
 - **Activity Type** is the Discord activity as a number: `0` playing, `1` streaming, `2` listening, `3` watching, `5` competing.
 - **Activity Text** supports [placeholders](placeholders.md) and custom variables.
 
+<figure markdown="span">
+  ![Bot presence showing map and player count](images/bot-status.png){ .screenshot }
+  <figcaption>The bot presence, driven by Activity Text.</figcaption>
+</figure>
+
 ## Link System
 
 The linking config lives under `Link System`. See the [Linking system](linking.md) walkthrough for the full setup. The embeds (`Success`, `Failed`, `Already Linked`, `User Linked (All)`) use the shared embed shape below.

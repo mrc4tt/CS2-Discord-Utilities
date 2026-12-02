@@ -2,6 +2,11 @@
 
 Posts server events to Discord. Each event type is independent: turn it on, give it a channel, and set its embed.
 
+<figure markdown="span">
+  ![Connect and disconnect notifications in Discord](../images/event-notifications.png){ .screenshot }
+  <figcaption>Connect and disconnect notifications.</figcaption>
+</figure>
+
 ## Events
 
 | Event | Posts when |
