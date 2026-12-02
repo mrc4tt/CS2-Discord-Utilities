@@ -2,7 +2,7 @@
 <b>Discord Utilities</b> is a server API plugin for communication between the CS2 server and the Discord server. With this plugin you can install/create modules that will run through the main plugin.
 Designed for <a href="https://github.com/roflmuffin/CounterStrikeSharp">CounterStrikeSharp</a> framework<br>
 <br>
-Originally created by Nocky (SourceFactory.eu). Maintained by mrc4tt.
+Originally created by <a href="https://github.com/NockyCZ">Nocky</a> (<a href="https://sourcefactory.eu">SourceFactory.eu</a>). Maintained by <a href="https://github.com/mrc4tt">mrc4tt</a>.
 </p>
 
 <p align="center">
@@ -96,3 +96,9 @@ Originally created by Nocky (SourceFactory.eu). Maintained by mrc4tt.
 <summary>Event Notifications Module</summary>
 <img src="https://2185268345-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FrczaiIR8LCIvnID1U1Ty%2Fuploads%2FsUBC7Wwa1D9oBHp0vAgi%2Fevent_notf.png?alt=media&token=3dee848f-f330-44a2-b5f1-2aeddfaac409"/>
 </details>
+
+# 🙌 Credits
+All original work and design credit goes to **[Nocky](https://github.com/NockyCZ)** of **[SourceFactory.eu](https://sourcefactory.eu)**, the original author and creator of Discord Utilities. This repository is a maintained fork by **[mrc4tt](https://github.com/mrc4tt)**, updated for .NET 10 / CounterStrikeSharp 1.0.381 with all modules included and free, released with the original author's permission.
+
+# 📄 License
+Released under the [MIT License](LICENSE). Copyright for the original work remains with Nocky (SourceFactory.eu).
