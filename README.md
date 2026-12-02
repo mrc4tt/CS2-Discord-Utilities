@@ -12,7 +12,7 @@ Originally created by <a href="https://github.com/NockyCZ">Nocky</a> (<a href="h
 </p>
 <h3 align="center">
   Discord Support Server<br>
-  <a href="https://discord.gg/zuQN3U2ZEh"><img src="https://discordapp.com/api/guilds/1563582470752960562/widget.png?style=banner2"></a>
+  <a href="https://discord.gg/zuQN3U2ZEh"><img src="https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join our Discord"></a>
 </h3>
   
 # Main Features
