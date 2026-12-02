@@ -22,6 +22,7 @@ namespace DiscordUtilities
         public static bool IsDebug;
         public static bool UseCustomVariables;
         public static string ServerId = "";
+        public static string ApiBaseUrl = "https://cs2du.miksen.me";
         public static string LinkRoleId = "";
         public static string DateFormat = "";
         public static string LastBotActivityText = "";

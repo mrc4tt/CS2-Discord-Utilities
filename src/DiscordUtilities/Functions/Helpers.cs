@@ -478,8 +478,8 @@ namespace DiscordUtilities
                 { "{Server.OnlinePlayersAndBots}", serverData.OnlinePlayersAndBots },
                 { "{Server.OnlineBots}", serverData.OnlineBots },
                 { "{Server.IP}", serverData.IP },
-                { "{Server.MapImageUrl}", $"https://nockycz.github.io/CS2-Discord-Utilities/MapImages/{mapName}.png" },
-                { "{Server.JoinUrl}", $"https://nockycz.github.io/CS2-Discord-Utilities/API/join.html?address={serverData.IP}" },
+                { "{Server.MapImageUrl}", $"{ApiBaseUrl}/MapImages/{mapName}.png" },
+                { "{Server.JoinUrl}", $"{ApiBaseUrl}/API/join.html?address={serverData.IP}" },
                 { "{Server.TeamScoreCT}", serverData.TeamScoreCT },
                 { "{Server.TeamScoreT}", serverData.TeamScoreT }
             };

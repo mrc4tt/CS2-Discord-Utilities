@@ -20,6 +20,7 @@ namespace DiscordUtilities
         public void OnConfigParsed(DUConfig config)
         {
             Config = config;
+            ApiBaseUrl = string.IsNullOrWhiteSpace(config.ApiBaseUrl) ? "https://cs2du.miksen.me" : config.ApiBaseUrl.TrimEnd('/');
         }
         public override void OnAllPluginsLoaded(bool hotReload)
         {

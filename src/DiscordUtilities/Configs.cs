@@ -11,6 +11,7 @@ public class DUConfig : BasePluginConfig
     [JsonPropertyName("Server IP")] public string ServerIP { get; set; } = "0.0.0.0:00000";
     [JsonPropertyName("Use Custom Variables")] public bool UseCustomVariables { get; set; } = true;
     [JsonPropertyName("Date Format")] public string DateFormat { get; set; } = "yyyy-MM-dd HH:mm:ss";
+    [JsonPropertyName("API Base Url")] public string ApiBaseUrl { get; set; } = "https://cs2du.miksen.me";
     [JsonPropertyName("Allow Timed Roles")] public bool TimedRoles { get; set; } = false;
     [JsonPropertyName("Database Connection")] public Database Database { get; set; } = new Database();
     [JsonPropertyName("BOT Status")] public BotStatus BotStatus { get; set; } = new BotStatus();

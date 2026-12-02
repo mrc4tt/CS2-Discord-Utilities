@@ -18,7 +18,7 @@ namespace DiscordUtilities
             {
                 try
                 {
-                    HttpResponseMessage response = await client.GetAsync("https://nockycz.github.io/CS2-Discord-Utilities/MapImages/map_list.json");
+                    HttpResponseMessage response = await client.GetAsync($"{ApiBaseUrl}/MapImages/map_list.json");
                     response.EnsureSuccessStatusCode();
 
                     string responseBody = await response.Content.ReadAsStringAsync();
@@ -43,7 +43,7 @@ namespace DiscordUtilities
             {
                 try
                 {
-                    HttpResponseMessage response = await client.GetAsync("https://nockycz.github.io/CS2-Discord-Utilities/module_versions.json");
+                    HttpResponseMessage response = await client.GetAsync($"{ApiBaseUrl}/module_versions.json");
                     response.EnsureSuccessStatusCode();
 
                     string responseBody = await response.Content.ReadAsStringAsync();

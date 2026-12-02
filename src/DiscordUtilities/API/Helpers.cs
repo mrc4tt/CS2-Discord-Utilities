@@ -22,7 +22,7 @@ public partial class DiscordUtilities : IDiscordUtilitiesAPI
     }
 
     private const string ModulePrefix = "[Discord Utilities] ";
-    private const string DownloadUrl = "https://github.com/NockyCZ/CS2-Discord-Utilities/releases";
+    private const string DownloadUrl = "https://github.com/mrc4tt/CS2-Discord-Utilities/releases";
     private static volatile bool versionsReported;
 
     // Only an older version is outdated, a newer one than the published list is not
