@@ -1,0 +1,106 @@
+/* GitBook-like tuning for Material. */
+
+:root {
+  --md-accent-fg-color: #3b6df6;
+  --md-typeset-a-color: #2f6feb;
+  --gb-radius: 10px;
+  --gb-border: rgba(0, 0, 0, 0.08);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color: #6b8bff;
+  --md-typeset-a-color: #7aa2ff;
+  --md-default-bg-color: #0f1115;
+  --gb-border: rgba(255, 255, 255, 0.10);
+}
+
+/* Lighter, tighter typography */
+.md-typeset {
+  font-feature-settings: "kern", "liga";
+  letter-spacing: -0.003em;
+}
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4em;
+}
+.md-typeset h2 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin-top: 1.9em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--gb-border);
+}
+.md-typeset h3 { font-weight: 600; }
+
+/* Thin, bordered header like GitBook */
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--gb-border);
+}
+.md-tabs {
+  border-bottom: 1px solid var(--gb-border);
+}
+
+/* Readable content column */
+.md-grid { max-width: 68rem; }
+.md-content { max-width: 48rem; margin: 0 auto; }
+
+/* Slim, calm sidebar */
+.md-nav {
+  font-size: 0.74rem;
+}
+.md-nav__item .md-nav__link--active {
+  font-weight: 600;
+}
+.md-nav__link {
+  border-radius: 6px;
+  padding: 0.2em 0.5em;
+  transition: background 0.12s ease;
+}
+.md-nav__link:hover {
+  background: color-mix(in srgb, var(--md-accent-fg-color) 10%, transparent);
+}
+
+/* Soft, rounded tables */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--gb-border);
+  border-radius: var(--gb-radius);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  font-size: 0.76rem;
+}
+.md-typeset table:not([class]) th {
+  background: color-mix(in srgb, var(--md-accent-fg-color) 6%, transparent);
+  font-weight: 600;
+}
+
+/* Rounded code + admonitions */
+.md-typeset pre > code,
+.md-typeset .highlight { border-radius: var(--gb-radius); }
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: var(--gb-radius);
+  border-width: 0 0 0 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Buttons */
+.md-typeset .md-button {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Cards (home grid) */
+.md-typeset .grid.cards > ul > li {
+  border: 1px solid var(--gb-border);
+  border-radius: var(--gb-radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: color-mix(in srgb, var(--md-accent-fg-color) 40%, transparent);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Links underline on hover only */
+.md-content a:not(.md-button):hover { text-decoration: underline; }
