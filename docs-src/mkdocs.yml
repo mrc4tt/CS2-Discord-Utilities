@@ -76,6 +76,10 @@ nav:
           - Report: modules/report.md
           - Chat Relay: modules/chat-relay.md
           - Server Status: modules/server-status.md
+          - Skin Changer: modules/skin-changer.md
+          - Store: modules/store.md
+          - Manage Roles and Permissions: modules/manage-roles.md
+          - Player Stats: modules/player-stats.md
   - Reference:
       - Developer API: api.md
       - Troubleshooting: troubleshooting.md
