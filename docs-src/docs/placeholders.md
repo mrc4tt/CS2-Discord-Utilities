@@ -1,20 +1,39 @@
 # Placeholders
 
-Text sent to Discord and the bot status support placeholders that the plugin replaces with live values before sending. They are written in curly braces.
+Text that the plugin sends to Discord, and the bot status, support placeholders that are replaced with live values before sending. Modules resolve them through the core, so the same tokens work everywhere.
 
 ## Player
 
-Resolved from the player a feature is acting on (and `{Target.*}` for a second player, where a feature has one).
+Resolved from the player a feature acts on. The same tokens exist with a `Target.` prefix for a second player, where a feature has one (for example `{Target.Name}`).
 
 | Placeholder | Value |
 | --- | --- |
 | `{Player.Name}` | In game name |
-| `{Player.SteamID}` | SteamID64 |
+| `{Player.NameWithoutEmoji}` | Name without emoji |
 | `{Player.UserID}` | Server user id |
-| `{Player.IP}` | Player IP, where exposed |
-| `{Player.Country}` | Country from GeoIP |
-
-Linked players also expose their Discord identity (id, mention, tag) where a feature uses it.
+| `{Player.SteamID32}` | SteamID32 |
+| `{Player.SteamID64}` | SteamID64 |
+| `{Player.IpAddress}` | Player IP address |
+| `{Player.CommunityUrl}` | Steam community profile URL |
+| `{Player.PlayedTime}` | Played time, in minutes |
+| `{Player.FirstJoin}` | First join, formatted with Date Format |
+| `{Player.LastSeen}` | Last seen, formatted with Date Format |
+| `{Player.TeamShortName}` | Team short name (for example CT) |
+| `{Player.TeamLongName}` | Team long name |
+| `{Player.TeamNumber}` | Team number |
+| `{Player.Kills}` | Kills this match |
+| `{Player.Deaths}` | Deaths this match |
+| `{Player.KD}` | Kill/death ratio |
+| `{Player.Assists}` | Assists this match |
+| `{Player.Points}` | Score |
+| `{Player.CountryShort}` | Country code, from GeoIP |
+| `{Player.CountryLong}` | Country name, from GeoIP |
+| `{Player.CountryEmoji}` | Country flag emoji |
+| `{Player.DiscordGlobalname}` | Discord global name (linked players) |
+| `{Player.DiscordDisplayName}` | Discord display name (linked players) |
+| `{Player.DiscordAvatar}` | Discord avatar URL (linked players) |
+| `{Player.DiscordPing}` | Discord mention (linked players) |
+| `{Player.DiscordID}` | Discord user id (linked players) |
 
 ## Server
 
@@ -23,11 +42,32 @@ Linked players also expose their Discord identity (id, mention, tag) where a fea
 | `{Server.Name}` | Hostname |
 | `{Server.MapName}` | Current map |
 | `{Server.MapImageUrl}` | Image of the current map, from the asset host |
-| `{Server.JoinUrl}` | A one click connect link |
+| `{Server.JoinUrl}` | One click connect link |
 | `{Server.IP}` | Connect address |
-| `{Server.Players}` | Current player count |
+| `{Server.OnlinePlayers}` | Players online |
+| `{Server.OnlinePlayersAndBots}` | Players and bots online |
+| `{Server.OnlineBots}` | Bots online |
 | `{Server.MaxPlayers}` | Slot count |
+| `{Server.Timeleft}` | Time left on the map |
+| `{Server.TeamScoreCT}` | CT score |
+| `{Server.TeamScoreT}` | T score |
 
-## Where to find the full list
+## Discord user
 
-The authoritative list for a given feature is in the comments of that feature's config, since modules add their own placeholders. Modules resolve placeholders through the core, so the same `{Player.*}` and `{Server.*}` values work everywhere.
+| Placeholder | Value |
+| --- | --- |
+| `{DiscordUser.DisplayName}` | Display name |
+| `{DiscordUser.GlobalName}` | Global name |
+| `{DiscordUser.ID}` | User id |
+
+## Discord channel
+
+| Placeholder | Value |
+| --- | --- |
+| `{DiscordChannel.Name}` | Channel name |
+| `{DiscordChannel.ID}` | Channel id |
+| `{DiscordChannel.Message}` | Message text |
+
+## Custom variables
+
+Turn on **Use Custom Variables** in the core config and define your own tokens under **Custom Variables**. Each custom variable is tied to a type (player, target, server, Discord user or Discord channel) and is resolved alongside the built in ones.
