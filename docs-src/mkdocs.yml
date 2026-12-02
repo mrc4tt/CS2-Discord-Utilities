@@ -70,8 +70,12 @@ nav:
       - Linking system: linking.md
   - Features:
       - Core features: features.md
-      - Modules: modules.md
       - Placeholders: placeholders.md
+      - Modules:
+          - Overview: modules.md
+          - Report: modules/report.md
+          - Chat Relay: modules/chat-relay.md
+          - Server Status: modules/server-status.md
   - Reference:
       - Developer API: api.md
       - Troubleshooting: troubleshooting.md
