@@ -6,32 +6,86 @@ The core config is generated on first load under:
 csgo/addons/counterstrikesharp/configs/plugins/DiscordUtilities/DiscordUtilities.json
 ```
 
-Each module that you install generates its own config next to it, in its own folder.
+Each installed module generates its own config in its own folder next to it.
 
 !!! note
     Restart the server after every config change.
 
-## Core settings
+## Top level
 
-| Setting | What it does |
+| Key | Default | What it does |
+| --- | --- | --- |
+| `Bot Token` | empty | Your Discord bot token. Required. Keep it secret. |
+| `Discord Server ID` | empty | The guild the bot operates in. |
+| `Server IP` | `0.0.0.0:00000` | The connect address used in links and status. |
+| `Use Custom Variables` | `true` | Enables the custom variable system below. |
+| `Date Format` | `yyyy-MM-dd HH:mm:ss` | Format for `{Player.FirstJoin}` and `{Player.LastSeen}`. |
+| `API Base Url` | `https://cs2du.miksen.me` | Where map images, the join page and the version manifest are fetched. |
+| `Allow Timed Roles` | `false` | Enables the timed roles feature. |
+| `Debug Messages` | `false` | Verbose console logging. |
+
+## Database Connection
+
+```json
+"Database Connection": {
+    "Host": "",
+    "Port": 3306,
+    "User": "",
+    "Database": "",
+    "Password": ""
+}
+```
+
+Any reachable MySQL or MariaDB database. Tables are created on first run. The schema is safe to share across several servers on the same database.
+
+## BOT Status
+
+```json
+"BOT Status": {
+    "Update Status": true,
+    "Status": 1,
+    "Activity Type": 0,
+    "Activity Text": "{Server.MapName} [Server.CustomOnlinePlayers]"
+}
+```
+
+- **Update Status** turns the live presence on or off.
+- **Status** is the Discord presence as a number: `0` online, `1` idle, `2` do not disturb, `4` invisible.
+- **Activity Type** is the Discord activity as a number: `0` playing, `1` streaming, `2` listening, `3` watching, `5` competing.
+- **Activity Text** supports [placeholders](placeholders.md) and custom variables.
+
+## Link System
+
+The linking config lives under `Link System`. See the [Linking system](linking.md) walkthrough for the full setup. The embeds (`Success`, `Failed`, `Already Linked`, `User Linked (All)`) use the shared embed shape below.
+
+## Custom Variables
+
+When `Use Custom Variables` is on, you define tokens under `Custom Variables`. Each token is a list of conditions that are checked in order; the first match wins, and a condition with no `Value` is the fallback.
+
+```json
+"Player.PlayedTimeNames": [
+    { "Value": "{Player.PlayedTime}", "Operator": ">",  "ValueToCheck": "100", "ReplacementValue": "Active Player ({Player.PlayedTime}h)" },
+    { "Value": "{Player.PlayedTime}", "Operator": ">=", "ValueToCheck": "50",  "ReplacementValue": "Beginner ({Player.PlayedTime}h)" },
+    { "ReplacementValue": "Newbie ({Player.PlayedTime}h)" }
+]
+```
+
+Operators: `==`, `!=`, `>`, `>=`, `<`, `<=`, and `~` (contains). A special `{Replace(find)(with)}` replacement rewrites text, for example stripping a `de_` map prefix. The variable name's prefix (`Player.`, `Target.`, `Server.`, `DiscordUser.`, `DiscordChannel.`) decides which data it resolves against.
+
+## Embed shape
+
+Features that send an embed share the same fields:
+
+| Field | Notes |
 | --- | --- |
-| **Bot Token** | Your Discord bot token. Required. Keep it secret. |
-| **Guild ID** | The Discord server the bot operates in. |
-| **Database** | Host, port, name, user and password for MySQL or MariaDB. |
-| **API Base Url** | Where the plugin fetches map images, the join page and the version manifest. Defaults to `https://cs2du.miksen.me`. Leave it unless you host your own. |
+| `Content` | Plain message text above the embed |
+| `Title` | Embed title |
+| `Description` | Embed body |
+| `Fields` | `title;description;inline`, several joined with `|` |
+| `Thumbnail` | Image URL (small, top right) |
+| `Image` | Image URL (large) |
+| `HEX Color` | For example `#99ff33` |
+| `Footer` | Footer text |
+| `Footer Timestamp` | Adds the current time to the footer |
 
-Discord IDs (guild, channel, role) are stored as strings in the config. If an ID is empty or invalid the feature that needs it is disabled and the console logs a clear error once, rather than crashing.
-
-## API Base Url
-
-The core plugin and the Skin Changer modules read their assets from `API Base Url`:
-
-- `/MapImages/<map>.png` for the `{Server.MapImageUrl}` placeholder
-- `/API/join.html` for the `{Server.JoinUrl}` placeholder
-- `/module_versions.json` for the update check
-
-The default host serves all of these. You only need to change it if you run your own mirror.
-
-## Embeds
-
-Many features send Discord embeds that are configured in the same shape: `Content`, `Title`, `Description`, `Fields`, `Thumbnail`, `Image`, `Color`, `Footer`. Fields are written as `title;description;inline`, joined with `|`. Colours are a hex value. Placeholders (see [Placeholders](placeholders.md)) are substituted before the embed is sent.
+All text fields run through [placeholders](placeholders.md) before sending.

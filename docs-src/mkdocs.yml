@@ -65,8 +65,9 @@ nav:
   - Home: index.md
   - Getting started:
       - Installation: installation.md
-      - Configuration: configuration.md
       - Requirements: requirements.md
+      - Configuration: configuration.md
+      - Linking system: linking.md
   - Features:
       - Core features: features.md
       - Modules: modules.md
