@@ -1,0 +1,77 @@
+site_name: CS2 Discord Utilities
+site_description: Documentation for the CS2 Discord Utilities CounterStrikeSharp plugin suite.
+site_url: https://cs2du.miksen.me/docs/
+repo_url: https://github.com/mrc4tt/CS2-Discord-Utilities
+repo_name: mrc4tt/CS2-Discord-Utilities
+copyright: Originally created by Nocky (SourceFactory.eu). Maintained by mrc4tt.
+use_directory_urls: true
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to light
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/mrc4tt/CS2-Discord-Utilities
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/zuQN3U2ZEh
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: installation.md
+      - Configuration: configuration.md
+      - Requirements: requirements.md
+  - Features:
+      - Core features: features.md
+      - Modules: modules.md
+      - Placeholders: placeholders.md
+  - Reference:
+      - Developer API: api.md
+      - Troubleshooting: troubleshooting.md
+  - Support: support.md
