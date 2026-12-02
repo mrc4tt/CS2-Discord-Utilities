@@ -865,7 +865,7 @@ namespace SkinChanger
         {
             try
             {
-                string url = "https://nockycz.github.io/CS2-Discord-Utilities/API/Skins/skins.json";
+                string url = $"{Config.ApiBaseUrl}/API/Skins/skins.json";
                 using (HttpClient client = new HttpClient())
                 {
                     HttpResponseMessage response = await client.GetAsync(url);
@@ -897,7 +897,7 @@ namespace SkinChanger
         {
             try
             {
-                string url = "https://nockycz.github.io/CS2-Discord-Utilities/API/Skins/knifesandgloves.json";
+                string url = $"{Config.ApiBaseUrl}/API/Skins/knifesandgloves.json";
                 using (HttpClient client = new HttpClient())
                 {
                     HttpResponseMessage response = await client.GetAsync(url);
@@ -929,7 +929,7 @@ namespace SkinChanger
         {
             try
             {
-                string url = "https://nockycz.github.io/CS2-Discord-Utilities/API/Skins/agents.json";
+                string url = $"{Config.ApiBaseUrl}/API/Skins/agents.json";
                 using (HttpClient client = new HttpClient())
                 {
                     HttpResponseMessage response = await client.GetAsync(url);

@@ -34,7 +34,7 @@ public partial class SkinChanger
 
         var Embed = new Embeds.Builder();
         Embed.Description = $"> {message}";
-        Embed.ThumbnailUrl = $"https://nockycz.github.io/CS2-Discord-Utilities/API/Skins/Images/{category}/{weaponName}.png";
+        Embed.ThumbnailUrl = $"{Config.ApiBaseUrl}/API/Skins/Images/{category}/{weaponName}.png";
         Embed.Color = "#66ff66";
 
         var steamid = DiscordUtilities!.GetLinkedPlayers().Select(x => x).Where(x => x.Value == userId).FirstOrDefault().Key;
@@ -145,7 +145,7 @@ public partial class SkinChanger
         var Embed = new Embeds.Builder();
         Embed.Title = selectedWeapon;
         Embed.Description = $"> {Config.MenuTranslations.ChooseSkin}";
-        Embed.ThumbnailUrl = $"https://nockycz.github.io/CS2-Discord-Utilities/API/Skins/Images/{data[1]}/{weaponName}.png";
+        Embed.ThumbnailUrl = $"{Config.ApiBaseUrl}/API/Skins/Images/{data[1]}/{weaponName}.png";
         Embed.Color = "#ffffff";
 
         DiscordUtilities!.SendRespondMessageToInteraction(interactionId, null, Embed, componentsBuilder, true);

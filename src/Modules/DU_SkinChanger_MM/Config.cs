@@ -6,6 +6,7 @@ namespace SkinChanger;
 
 public class Config : BasePluginConfig
 {
+    [JsonPropertyName("API Base Url")] public string ApiBaseUrl { get; set; } = "https://cs2du.miksen.me";
     [JsonPropertyName("Database Connection")] public DatabaseData DatabaseData { get; set; } = new();
     [JsonPropertyName("Menu Emotes")] public MenuEmojies MenuEmojies { get; set; } = new();
     [JsonPropertyName("Menu Translations")] public MenuTranslations MenuTranslations { get; set; } = new();

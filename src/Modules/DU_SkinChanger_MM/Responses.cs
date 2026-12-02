@@ -31,14 +31,14 @@ public partial class SkinChanger
             var weaponName = KnifesAndGloves[itemName].WeaponName;
             defIndex = KnifesAndGloves[itemName].DefIndex;
             message = Config.MenuTranslations.KnifeUpdated;
-            image = $"https://nockycz.github.io/CS2-Discord-Utilities/API/Skins/Images/Knifes/{weaponName}.png";
+            image = $"{Config.ApiBaseUrl}/API/Skins/Images/Knifes/{weaponName}.png";
         }
         else if (itemType == "glove")
         {
             var weaponName = KnifesAndGloves[itemName].WeaponName;
             defIndex = KnifesAndGloves[itemName].DefIndex;
             message = Config.MenuTranslations.GlovesUpdated;
-            image = $"https://nockycz.github.io/CS2-Discord-Utilities/API/Skins/Images/Gloves/{weaponName}.png";
+            image = $"{Config.ApiBaseUrl}/API/Skins/Images/Gloves/{weaponName}.png";
         }
         else if (itemType == "agent")
         {
@@ -163,7 +163,7 @@ public partial class SkinChanger
         var Embed = new Embeds.Builder();
         Embed.Title = selectedWeapon;
         Embed.Description = $"> {Config.MenuTranslations.ChooseSkin}";
-        Embed.ThumbnailUrl = $"https://nockycz.github.io/CS2-Discord-Utilities/API/Skins/Images/{data[1]}/{weaponName}.png";
+        Embed.ThumbnailUrl = $"{Config.ApiBaseUrl}/API/Skins/Images/{data[1]}/{weaponName}.png";
         Embed.Color = "#ffffff";
 
         DiscordUtilities!.SendRespondMessageToInteraction(interactionId, null, Embed, componentsBuilder, true);

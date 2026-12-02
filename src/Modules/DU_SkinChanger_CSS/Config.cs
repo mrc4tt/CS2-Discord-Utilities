@@ -6,6 +6,7 @@ namespace SkinChanger;
 
 public class Config : BasePluginConfig
 {
+    [JsonPropertyName("API Base Url")] public string ApiBaseUrl { get; set; } = "https://cs2du.miksen.me";
     [JsonPropertyName("Servers List")]
     public Dictionary<string, ServerData> StoredServers { get; set; } = new()
     {
