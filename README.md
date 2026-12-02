@@ -2,15 +2,13 @@
 <b>Discord Utilities</b> is a server API plugin for communication between the CS2 server and the Discord server. With this plugin you can install/create modules that will run through the main plugin.
 Designed for <a href="https://github.com/roflmuffin/CounterStrikeSharp">CounterStrikeSharp</a> framework<br>
 <br>
-<a href="https://buymeacoffee.com/sourcefactory">
-<img src="https://img.buymeacoffee.com/button-api/?text=Support%20Me&emoji=%F0%9F%9A%80&slug=sourcefactory&button_colour=e6005c&font_colour=ffffff&font_family=Lato&outline_colour=000000&coffee_colour=FFDD00" />
-</a>
+Originally created by Nocky (SourceFactory.eu). Maintained by mrc4tt.
 </p>
 
 <p align="center">
   <a href="https://docs.sourcefactory.eu/discord-utilities/info">Documentation/Wiki</a>
   ·
-  <a href="https://nockycz.github.io/CS2-Discord-Utilities/">Map Images API</a>
+  <a href="https://cs2du.miksen.me/">Map Images API</a>
 </p>
 <h3 align="center">
   Discord Support Server<br>
@@ -25,7 +23,7 @@ Designed for <a href="https://github.com/roflmuffin/CounterStrikeSharp">CounterS
 - [x] [Admin Commands](https://docs.sourcefactory.eu/discord-utilities/admin-commands)
 - [x] [Custom Variables (Placeholders)](https://docs.sourcefactory.eu/discord-utilities/main-configuration/custom-variables)
 
-# Offical Addons/Modules
+# Official Addons/Modules
 • These modules are separate plugins that have their own configuration and work only with the main plugin.
 - [x] [Report System (Calladmin)](https://docs.sourcefactory.eu/discord-utilities/modules/report-calladmin)
 - [x] [Server Status](https://docs.sourcefactory.eu/discord-utilities/modules/server-status)
@@ -34,16 +32,16 @@ Designed for <a href="https://github.com/roflmuffin/CounterStrikeSharp">CounterS
 - [x] [Connected Players Role](https://docs.sourcefactory.eu/discord-utilities/modules/connected-players-role)
 - [x] [Event Notifications (Connect, Disconnect, Etc..)](https://docs.sourcefactory.eu/discord-utilities/modules/event-notifications)
 - [x] [Manage Roles and Permissions](https://docs.sourcefactory.eu/discord-utilities/modules/manage-roles-and-permissions)
-- [x] ⭐ [Skin Changer](https://docs.sourcefactory.eu/discord-utilities/modules/skin-changer)
-- [x] ⭐ [Automatic Store](https://docs.sourcefactory.eu/discord-utilities/modules/automatic-store)
-- [x] ⭐ [Player Stats](https://docs.sourcefactory.eu/discord-utilities/modules/player-stats)
-- [x] ⭐ [Banlist](https://docs.sourcefactory.eu/discord-utilities/modules/banlist)
-- [x] ⭐ [Server Status Plus](https://docs.sourcefactory.eu/discord-utilities/modules/server-status-plus)
-- [x] ⭐ [Commands Blocker](https://docs.sourcefactory.eu/discord-utilities/modules/commands-blocker)
-- [x] ⭐ [Leaderboard](https://docs.sourcefactory.eu/discord-utilities/modules/leaderboard)
+- [x] [Skin Changer](https://docs.sourcefactory.eu/discord-utilities/modules/skin-changer)
+- [x] [Automatic Store](https://docs.sourcefactory.eu/discord-utilities/modules/automatic-store)
+- [x] [Player Stats](https://docs.sourcefactory.eu/discord-utilities/modules/player-stats)
+- [x] [Banlist](https://docs.sourcefactory.eu/discord-utilities/modules/banlist)
+- [x] [Server Status Plus](https://docs.sourcefactory.eu/discord-utilities/modules/server-status-plus)
+- [x] [Commands Blocker](https://docs.sourcefactory.eu/discord-utilities/modules/commands-blocker)
+- [x] [Leaderboard](https://docs.sourcefactory.eu/discord-utilities/modules/leaderboard)
 
 # ⚙️ Installation
-1. Download the latest verison - https://github.com/NockyCZ/CS2-Discord-Utilities/releases/latest
+1. Download the latest version: https://github.com/mrc4tt/CS2-Discord-Utilities/releases/latest
    - `DiscordUtilities.zip` file includes only the main plugin without available modules
    - `DiscordUtilitiesWithModules.zip` file includes all available modules, if you don't want to use some modules, just remove them from `/plugins/` folder
 3. Unzip into your servers `csgo/addons/counterstrikesharp/` dir
@@ -52,6 +50,7 @@ Designed for <a href="https://github.com/roflmuffin/CounterStrikeSharp">CounterS
 6. After any configuration changes, you must restart the server
 
 # 📋 Requirements
+- .NET 10 Runtime
 - MySQL Database
 - [Created Discord Bot](https://docs.sourcefactory.eu/discord-utilities/tutorials/setting-up-a-discord-bot)
 <br>
