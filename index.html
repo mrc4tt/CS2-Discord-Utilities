@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CS2 Discord Utilities — Assets &amp; Map Images</title>
+<title>CS2 Discord Utilities Assets &amp; Map Images</title>
 <meta name="description" content="Public assets API for the CS2 Discord Utilities CounterStrikeSharp plugin: map thumbnails, item lists and version manifest.">
 <style>
   :root{
@@ -114,14 +114,14 @@
     <span class="pill">Assets API &bull; <b>cs2du.miksen.me</b></span>
     <h1>CS2 <span class="grad">Discord Utilities</span><br>assets &amp; map images</h1>
     <p class="sub">Public map thumbnails, item lists and the version manifest for the Discord Utilities
-      CounterStrikeSharp plugin suite — served fast behind Cloudflare.</p>
+      CounterStrikeSharp plugin suite, served fast behind Cloudflare.</p>
     <div class="cta">
       <a class="btn primary" href="#maps">Browse map images</a>
       <a class="btn" href="https://discord.com/invite/Tzmq98gwqF" target="_blank" rel="noopener">Discord</a>
       <a class="btn" href="https://github.com/mrc4tt/CS2-Discord-Utilities" target="_blank" rel="noopener">Source</a>
     </div>
     <div class="stats">
-      <div class="stat"><div class="n" id="statMaps">—</div><div class="l">Map images</div></div>
+      <div class="stat"><div class="n" id="statMaps">0</div><div class="l">Map images</div></div>
       <div class="stat"><div class="n">16/10</div><div class="l">Thumb ratio</div></div>
       <div class="stat"><div class="n">CDN</div><div class="l">Cloudflare</div></div>
     </div>
@@ -138,22 +138,22 @@
       <div class="tools">
         <label class="search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="q" type="search" placeholder="Search maps…" autocomplete="off">
+          <input id="q" type="search" placeholder="Search maps" autocomplete="off">
         </label>
       </div>
     </div>
-    <div class="grid" id="grid"><div class="empty">Loading maps…</div></div>
+    <div class="grid" id="grid"><div class="empty">Loading maps</div></div>
   </div>
 </section>
 
 <section id="add" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="wrap">
     <div class="sec-head"><div><h2>Add your own map image</h2>
-      <p>Missing a map? Contribute it — it goes live automatically within minutes.</p></div></div>
+      <p>Missing a map? Contribute it and it goes live automatically within minutes.</p></div></div>
     <div class="steps">
       <div class="step"><div class="k">1</div><h3>Prepare</h3><p>Export a <code>.png</code> named exactly like the map (e.g. <code>de_dust2.png</code>). Keep a wide thumbnail look.</p></div>
       <div class="step"><div class="k">2</div><h3>Open a PR</h3><p>Add it under <code>MapImages/</code> on the <code>assets</code> branch of the <a href="https://github.com/mrc4tt/CS2-Discord-Utilities/tree/assets" style="color:var(--accent2)">GitHub repo</a>.</p></div>
-      <div class="step"><div class="k">3</div><h3>Merge</h3><p>On merge the server regenerates <code>map_list.json</code> from the folder — no manual edits needed.</p></div>
+      <div class="step"><div class="k">3</div><h3>Merge</h3><p>On merge the server regenerates <code>map_list.json</code> from the folder, with no manual edits needed.</p></div>
       <div class="step"><div class="k">4</div><h3>Live</h3><p>The origin redeploys on a short timer and Cloudflare serves your image at <code>/MapImages/&lt;map&gt;.png</code>.</p></div>
     </div>
   </div>
