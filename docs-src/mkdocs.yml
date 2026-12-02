@@ -80,6 +80,14 @@ nav:
           - Store: modules/store.md
           - Manage Roles and Permissions: modules/manage-roles.md
           - Player Stats: modules/player-stats.md
+          - Leaderboard: modules/leaderboard.md
+          - Banlist: modules/banlist.md
+          - RCON: modules/rcon.md
+          - Event Notifications: modules/event-notifications.md
+          - Connected Players Role: modules/connected-players-role.md
+          - Commands Blocker: modules/commands-blocker.md
+          - Faceit: modules/faceit.md
+          - Giveaways: modules/giveaways.md
   - Reference:
       - Developer API: api.md
       - Troubleshooting: troubleshooting.md

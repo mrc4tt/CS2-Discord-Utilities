@@ -6,25 +6,21 @@ Each module is a separate plugin that uses the core Discord Utilities API. Insta
 
 | Module | What it does |
 | --- | --- |
-| **Report (Calladmin)** | Players report rule breakers in game; the report lands in a Discord channel for admins to act on. |
-| **Server Status** | Keeps a live message or channel updated with the server's map, player count and connect link. |
-| **RCON** | Run server commands from Discord. |
-| **Chat Relay** | Relays in game chat to a Discord channel and back, with word filtering and mention sanitising. |
-| **Connected Players Role** | Gives linked players a Discord role while they are on the server. |
-| **Event Notifications** | Posts connect, disconnect and other events to Discord. |
-| **Manage Roles and Permissions** | Maps Discord roles to in game admin flags and keeps them in sync. |
-| **Skin Changer (CounterStrikeSharp)** | Lets players pick weapon skins, knives, gloves and agents, chosen through Discord. |
-| **Skin Changer (Metamod)** | The same skin changer for a Metamod based setup. |
-| **Store** | An in game store driven from Discord. |
-| **Player Stats** | Tracks and shows player statistics. |
-| **Leaderboard** | Publishes a leaderboard to Discord. |
-| **Banlist (SimpleAdmin / Pisex / IKS)** | Mirrors bans from the matching admin plugin into Discord. |
-| **Commands Blocker** | Blocks configured commands. |
-| **Faceit** | Shows Faceit information for players. |
-| **Custom Commands** | Define your own commands that trigger Discord or server actions. |
-| **Giveaways** | Run giveaways from Discord. |
+| [Report](modules/report.md) | Players report rule breakers in game; the report lands in Discord with admin action buttons. |
+| [Chat Relay](modules/chat-relay.md) | Relays in game chat to Discord and back, with filtering and mention sanitising. |
+| [Server Status](modules/server-status.md) | Keeps a live message updated with map, player count and a connect link. |
+| [Skin Changer](modules/skin-changer.md) | Players pick weapon skins, knives, gloves and agents through Discord. CounterStrikeSharp and Metamod builds. |
+| [Store](modules/store.md) | A store with PayPal orders and invoicing. |
+| [Manage Roles and Permissions](modules/manage-roles.md) | Syncs Discord roles with in game admin flags. |
+| [Player Stats](modules/player-stats.md) | A slash command to look up a player's stats. |
+| [Leaderboard](modules/leaderboard.md) | Posts a server leaderboard to Discord. |
+| [Banlist](modules/banlist.md) | Shows bans and mutes from your admin plugin. SimpleAdmin, Pisex and IKS builds. |
+| [RCON](modules/rcon.md) | Run server commands from Discord. |
+| [Event Notifications](modules/event-notifications.md) | Posts connect, disconnect, death, map and match events. |
+| [Connected Players Role](modules/connected-players-role.md) | Gives linked players a role while they are on the server. |
+| [Commands Blocker](modules/commands-blocker.md) | Blocks commands for unlinked players. |
+| [Faceit](modules/faceit.md) | Assigns Discord roles by Faceit rank. |
+| [Giveaways](modules/giveaways.md) | Run giveaways from Discord. |
 
 !!! note "Server Status Plus"
     Server Status Plus (multi server aggregated status) is being finished and is not in the current release yet.
-
-Per module configuration pages are being written and will land here. For now each module generates a commented config on first load.
