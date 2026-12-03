@@ -2,7 +2,7 @@
 <b>Discord Utilities</b> is a server API plugin for communication between the CS2 server and the Discord server. With this plugin you can install/create modules that will run through the main plugin.
 Designed for <a href="https://github.com/roflmuffin/CounterStrikeSharp">CounterStrikeSharp</a> framework<br>
 <br>
-Originally created by <a href="https://github.com/NockyCZ">Nocky</a> (<a href="https://sourcefactory.eu">SourceFactory.eu</a>). Maintained by <a href="https://github.com/mrc4tt">mrc4tt</a>.
+Originally created by <a href="https://github.com/NockyCZ">Nocky</a>. Maintained by <a href="https://github.com/mrc4tt">mrc4tt</a>.
 </p>
 
 <p align="center">
